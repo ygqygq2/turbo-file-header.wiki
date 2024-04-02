@@ -7,4 +7,4 @@
 
 邮箱：[ygqygq2@qq.com](mailto:ygqygq2@qq.com) 微信：ygqygq2
 
-版权所有 ©ygqygq2 保留所有权利。
+<p style="text-align: center;">版权所有 ©ygqygq2 保留所有权利。</p>

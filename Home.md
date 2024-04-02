@@ -32,4 +32,4 @@ Turbo file header, 可以全局设置文件头或者项目级设置文件头。
 
 ## Q&A
 
-查看[问题参考](Q%26A.md)
+查看[问题参考](https://github.com/ygqygq2/turbo-file-header/wiki/Q&A)

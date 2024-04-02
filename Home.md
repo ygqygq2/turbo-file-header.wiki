@@ -29,3 +29,7 @@ Turbo file header, 可以全局设置文件头或者项目级设置文件头。
 1. 打开一个文件，使用快捷键 `ctrl + alt + h` 生成/更新文件头；
 2. 使用命令 `Turbo File Header: Generate Custom Template Config File` 生成项目级自定义文件头配置文件；
 3. 使用命令 `Turbo File Header: Batch Update File Header` 批量更新文件头；
+
+## Q&A
+
+查看[问题参考](Q%26A.md)

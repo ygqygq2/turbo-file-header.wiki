@@ -1,36 +1,76 @@
-# turbo-file-header 扩展介绍
+# Turbo File Header Wiki
 
-[![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/ygqygq2.turbo-file-header.svg?color=07c160&label=turbo-file-header&logo=visual-studio-code)](https://marketplace.visualstudio.com/items?itemName=ygqygq2.turbo-file-header)
-![Visual Studio Marketplace Installs](https://img.shields.io/visual-studio-marketplace/i/ygqygq2.turbo-file-header)
+[![Version](https://img.shields.io/visual-studio-marketplace/v/ygqygq2.turbo-file-header.svg)](https://marketplace.visualstudio.com/items?itemName=ygqygq2.turbo-file-header)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/ygqygq2.turbo-file-header)](https://marketplace.visualstudio.com/items?itemName=ygqygq2.turbo-file-header)
 
-[English](https://github.com/ygqygq2/turbo-file-header/blob/main/README.md)
+[English](../README.md) | [中文](../README.zh-CN.md)
 
-Turbo file header, 可以全局设置文件头或者项目级设置文件头。
+> 🎨 让你的代码注释专业、统一、智能
 
-## 功能介绍
+---
 
-- `ctrl + alt + h` 快捷键生成/更新文件头。
-- `ctrl + alt + /` 快捷键添加函数注释，当光标在函数名行时。
-- 支持全局配置文件头模板。
-- 项目中生成自定义 yaml 格式文件头配置文件，易配置，其它人只要安装扩展可直接使用，更符合统一协作开发。
-- 更友好的注释高亮显示，支持自定义配置。
-- 支持各种语言[VSCode known identifiers](https://code.visualstudio.com/docs/languages/identifiers#_known-language-identifiers).
-- 扩展配置说明多语言显示 l10n 支持.
+## 📖 文档导航
 
-## 如何安装
+### 🚀 新手入门
 
-1. 从 vscode 扩展商店查找 `turbo-file-header`，官方作者 `ygqygq2`；
-2. 直接访问链接 [turbo-file-header](https://marketplace.visualstudio.com/items?itemName=ygqygq2.turbo-file-header)，然后点击 “Install”；
-3. 离线安装，[下载地址](https://github.com/ygqygq2/turbo-file-header/releases/latest)，然后在 vscode 中使用命令或者直接拖拽安装，点击侧边栏的扩展图标（形状像四个小方块的图标）打开扩展视图，
-将 .vsix 文件直接拖拽到扩展视图中；
-4. 命令安装， `code --install-extension ygqygq2.turbo-file-header` 或者 `code --install-extension <turbo-file-header.vsix 路径>`
+- **[快速开始](Quick-Start)** - 10 秒上手
+- **[安装指南](Installation)** - 多种安装方式
+- **[基础使用](Basic-Usage)** - 核心功能
 
-## 如何使用
+### ⚙️ 配置指南
 
-1. 打开一个文件，使用快捷键 `ctrl + alt + h` 生成/更新文件头；
-2. 使用命令 `Turbo File Header: Generate Custom Template Config File` 生成项目级自定义文件头配置文件；
-3. 使用命令 `Turbo File Header: Batch Update File Header` 批量更新文件头；
+- **[全局配置](Global-Configuration)** - 个人设置
+- **[项目配置](Project-Configuration)** - 团队协作
+- **[变量参考](Variable-Reference)** - 所有变量
+- **[模板示例](Template-Examples)** - 常用模板
 
-## Q&A
+### 💡 功能详解
 
-查看[问题参考](https://github.com/ygqygq2/turbo-file-header/wiki/Q&A)
+- **[文件头管理](File-Header)** - 生成与更新
+- **[函数注释](Function-Comment)** - 多语言支持
+- **[注释高亮](Comment-Highlighting)** - 自定义高亮
+- **[VCS 集成](VCS-Integration)** - Git 集成
+
+### 🔧 进阶使用
+
+- **[常见问题](Q&A)** - FAQ
+- **[最佳实践](Best-Practices)** - 团队使用建议
+- **[故障排查](Troubleshooting)** - 问题诊断
+
+---
+
+## ✨ 核心特性
+
+| 特性            | 描述                           |
+| --------------- | ------------------------------ |
+| 📝 **文件头**   | `Ctrl+Alt+H` 一键生成/更新     |
+| 💡 **函数注释** | `Ctrl+Alt+/` 自动解析 8 种语言 |
+| 🎨 **注释高亮** | 内置 Better Comments           |
+| 🎯 **项目配置** | YAML 配置，团队共享            |
+| 📦 **Git 集成** | 自动获取作者和时间             |
+| 🔄 **批量操作** | glob 模式批量更新              |
+
+---
+
+## 🚀 快速开始
+
+```bash
+# 1. 生成文件头
+打开文件 → Ctrl+Alt+H → 完成 ✨
+
+# 2. 生成函数注释
+光标移到函数 → Ctrl+Alt+/ → 完成 🎯
+
+# 3. 团队协作
+Ctrl+Shift+P → "Generate Custom Template Config File"
+编辑 .fileheader/fileheader.config.yaml
+提交到 Git → 团队自动同步 ✅
+```
+
+---
+
+## 💬 获取帮助
+
+- 🐛 [Bug 报告](https://github.com/ygqygq2/turbo-file-header/issues/new?template=bug_report.md)
+- 💡 [功能建议](https://github.com/ygqygq2/turbo-file-header/issues/new?template=feature_request.md)
+- ❓ [问题咨询](https://github.com/ygqygq2/turbo-file-header/issues/new?template=question.md)

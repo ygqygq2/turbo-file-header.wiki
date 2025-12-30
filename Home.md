@@ -19,23 +19,14 @@
 
 ### ⚙️ 配置指南
 
-- **[全局配置](Global-Configuration)** - 个人设置
 - **[项目配置](Project-Configuration)** - 团队协作
 - **[变量参考](Variable-Reference)** - 所有变量
 - **[模板示例](Template-Examples)** - 常用模板
-
-### 💡 功能详解
-
-- **[文件头管理](File-Header)** - 生成与更新
-- **[函数注释](Function-Comment)** - 多语言支持
-- **[注释高亮](Comment-Highlighting)** - 自定义高亮
-- **[VCS 集成](VCS-Integration)** - Git 集成
 
 ### 🔧 进阶使用
 
 - **[常见问题](Q&A)** - FAQ
 - **[最佳实践](Best-Practices)** - 团队使用建议
-- **[故障排查](Troubleshooting)** - 问题诊断
 
 ---
 

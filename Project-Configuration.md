@@ -1,13 +1,13 @@
 # 项目配置
 
-团队协作的最佳实践 - 使用项目级配置文件。
+团队协作的最佳实践 - 使用项目级模板配置文件。
 
 ## 为什么使用项目配置?
 
 ✅ **团队统一** - 所有成员使用相同的文件头格式  
 ✅ **自动同步** - 提交到 Git，团队成员自动生效  
 ✅ **版本控制** - 配置变更可追溯  
-✅ **覆盖全局** - 项目配置优先级高于全局配置
+✅ **模板定义** - YAML 定义模板，settings.json 定义变量值
 
 ## 快速开始
 
@@ -19,29 +19,54 @@ Ctrl+Shift+P → "Turbo File Header: Generate Custom Template Config File"
 
 会在项目根目录生成: `.fileheader/fileheader.config.yaml`
 
-### 2. 编辑配置
+### 2. 编辑 YAML 模板
 
 ```yaml
-companyName: 'Your Company'
-userName: ''
-userEmail: ''
+# 这是项目级模板配置文件
+# providers 定义不同语言的文件头模板
 
-fileheader:
-  - label: ' * @file'
-    value: '{{filePath}}'
-  - label: ' * @author'
-    value: '{{authorName}} <{{authorEmail}}>'
-  - label: ' * @company'
-    value: '{{companyName}}'
-  - label: ' * @date'
-    value: '{{birthtime}}'
-  - label: ' * @modified'
-    value: '{{now}}'
-  - label: ' * @description'
-    value: '{{description}}'
+providers:
+  - name: 'javascript-typescript'
+    languages: ['javascript', 'typescript', 'javascriptreact', 'typescriptreact']
+    template: |
+      * @file          {{filePath}}
+      * @description   
+      * @author        {{authorName}} <{{authorEmail}}>
+      * @createTime    {{birthtime}}
+      * @lastModified  {{mtime}}
+      * Copyright ©{{companyName}} All rights reserved
+
+  - name: 'java'
+    languages: ['java']
+    template: |
+      * @file          {{filePath}}
+      * @author        {{authorName}}
+      * @date          {{birthtime}}
+      * @modified      {{mtime}}
+
+# 批量更新文件配置
+findFilesConfig:
+  include: '**/*.{js,ts,tsx,jsx,java}'
+  exclude: '**/{node_modules,dist,build}/**'
 ```
 
-### 3. 提交到 Git
+### 3. 配置 settings.json (可选)
+
+在项目级或全局 settings.json 中配置变量值:
+
+```json
+{
+  "turboFileHeader.companyName": "YourCompany",
+  "turboFileHeader.customVariables": [
+    {
+      "name": "projectVersion",
+      "value": "1.0.0"
+    }
+  ]
+}
+```
+
+### 4. 提交到 Git
 
 ```bash
 git add .fileheader/
@@ -49,205 +74,190 @@ git commit -m "feat: add unified file header config"
 git push
 ```
 
-### 4. 团队成员使用
+### 5. 团队成员使用
 
-团队成员 `git pull` 后，配置自动生效! 无需任何额外操作 ✨
+团队成员 `git pull` 后，配置自动生效! ✨
 
 ## 配置说明
 
-### 基本配置
+### YAML 配置文件结构
+
+`.fileheader/fileheader.config.yaml` 用于定义文件头**模板**，不定义变量值。
+
+#### providers 配置
 
 ```yaml
-# 公司名称
-companyName: 'Acme Corporation'
-
-# 用户信息(留空则从 Git 获取)
-userName: ''
-userEmail: ''
-
-# 日期格式
-dateFormat: 'YYYY-MM-DD HH:mm:ss'
+providers:
+  - name: 'provider-name'        # Provider 名称 (必填)
+    languages: ['javascript']     # 支持的语言列表 (必填)
+    template: |                   # 模板内容，不含注释符号 (必填)
+      * @file {{filePath}}
+      * @author {{authorName}}
 ```
 
-### 文件头模板
+**说明:**
+- `name`: Provider 名称，自定义
+- `languages`: 语言列表，支持 `javascript`, `typescript`, `java`, `python`, `go` 等
+- `template`: 模板内容，使用 `{{变量名}}` 插入变量，**不要包含** `/*` `*/` 等注释符号
+
+#### findFilesConfig 配置
 
 ```yaml
-fileheader:
-  - label: ' * @file' # 标签
-    value: '{{filePath}}' # 值(支持变量)
-  - label: ' * @author'
-    value: '{{authorName}}'
-  - label: ' * @date'
-    value: '{{now}}'
+findFilesConfig:
+  include: '**/*.{js,ts}'              # 包含的文件 (必填)
+  exclude: '**/node_modules/**'        # 排除的文件 (必填)
+  maxResults: 1000                     # 最大结果数 (可选，默认 1000)
 ```
 
-### 自定义变量
+### VSCode settings.json 配置
 
-```yaml
-customVariables:
-  - key: projectVersion
-    value: '1.0.0'
-  - key: department
-    value: 'R&D'
+用于配置**变量值**和**扩展行为**，不定义模板。
 
-fileheader:
-  - label: ' * @version'
-    value: '{{projectVersion}}'
-  - label: ' * @department'
-    value: '{{department}}'
+#### 基本配置
+
+```json
+{
+  "turboFileHeader.companyName": "YourCompany",
+  "turboFileHeader.userName": "",
+  "turboFileHeader.userEmail": "",
+  "turboFileHeader.dateFormat": "YYYY-MM-DD HH:mm:ss"
+}
 ```
 
-### 批量更新配置
+#### 自定义变量
 
-```yaml
-# 包含哪些文件
-include: 'src/**/*.{ts,js}'
-
-# 排除哪些文件
-exclude: '**/node_modules/**,**/dist/**'
+```json
+{
+  "turboFileHeader.customVariables": [
+    {
+      "name": "projectVersion",
+      "value": "1.0.0"
+    },
+    {
+      "name": "department",
+      "value": "R&D"
+    }
+  ]
+}
 ```
 
-### 自动化配置
+在模板中使用: `{{projectVersion}}`, `{{department}}`
 
-```yaml
-# 创建文件时自动插入文件头
-autoInsertOnCreateFile: true
+#### 自动化配置
 
-# 保存文件时自动更新文件头
-autoUpdateOnSave: false
-```
-
-### 函数注释配置
-
-```yaml
-functionComment:
-  # JavaScript/TypeScript
-  javascript:
-    # 参数名在类型前
-    paramNameBeforeType: false
-    # 标签配置
-    tags:
-      description: '@description'
-      param: '@param'
-      returns: '@returns'
-
-  # Java
-  java:
-    tags:
-      description: '@description'
-      param: '@param'
-      returns: '@return'
+```json
+{
+  "turboFileHeader.autoInsertOnCreateFile": true,
+  "turboFileHeader.autoUpdateOnSave": false
+}
 ```
 
 ## 完整示例
 
 ### 开源项目
 
+**.fileheader/fileheader.config.yaml:**
+
 ```yaml
-companyName: 'Open Source Community'
-dateFormat: 'YYYY-MM-DD HH:mm:ss'
+providers:
+  - name: 'opensource'
+    languages: ['javascript', 'typescript', 'python', 'go']
+    template: |
+      * @file {{fileName}}
+      * @author {{authorName}}
+      * @license MIT
+      * @see https://github.com/your-org/your-repo
 
-fileheader:
-  - label: ' * @file'
-    value: '{{filePath}}'
-  - label: ' * @author'
-    value: '{{authorName}} <{{authorEmail}}>'
-  - label: ' * @created'
-    value: '{{birthtime}}'
-  - label: ' * @modified'
-    value: '{{now}}'
-  - label: ' * @license'
-    value: 'MIT'
-  - label: ' * @see'
-    value: 'https://github.com/your-org/your-repo'
+findFilesConfig:
+  include: 'src/**/*.{js,ts,py,go}'
+  exclude: '**/node_modules/**'
+```
 
-include: 'src/**/*.{ts,js,tsx,jsx}'
-exclude: '**/node_modules/**,**/dist/**,**/*.test.ts'
+**.vscode/settings.json:**
+
+```json
+{
+  "turboFileHeader.companyName": "Open Source Community"
+}
 ```
 
 ### 企业项目
 
+**.fileheader/fileheader.config.yaml:**
+
 ```yaml
-companyName: 'Acme Corporation'
-dateFormat: 'YYYY-MM-DD HH:mm:ss'
+providers:
+  - name: 'enterprise'
+    languages: ['javascript', 'typescript', 'java']
+    template: |
+      * @project      {{projectName}}
+      * @file         {{filePath}}
+      * @author       {{authorName}} <{{authorEmail}}>
+      * @company      {{companyName}}
+      * @copyright    Copyright © {{companyName}}
+      * @created      {{birthtime}}
+      * @modified     {{mtime}}
+      * @description  
+      * @license      Proprietary and confidential
 
-customVariables:
-  - key: projectName
-    value: 'Enterprise CRM'
-  - key: version
-    value: '2.0.0'
-  - key: department
-    value: 'R&D Department'
+findFilesConfig:
+  include: 'src/**/*.{js,ts,java}'
+  exclude: '**/{node_modules,dist,build}/**'
+```
 
-fileheader:
-  - label: ' * @project'
-    value: '{{projectName}}'
-  - label: ' * @version'
-    value: '{{version}}'
-  - label: ' * @file'
-    value: '{{filePath}}'
-  - label: ' * @author'
-    value: '{{authorName}} <{{authorEmail}}>'
-  - label: ' * @company'
-    value: '{{companyName}}'
-  - label: ' * @department'
-    value: '{{department}}'
-  - label: ' * @copyright'
-    value: 'Copyright © {{companyName}} 2024-2025. All rights reserved.'
-  - label: ' * @created'
-    value: '{{birthtime}}'
-  - label: ' * @modified'
-    value: '{{now}}'
-  - label: ' * @description'
-    value: '{{description}}'
-  - label: ' * @license'
-    value: 'Proprietary and confidential'
+**.vscode/settings.json:**
 
-include: 'src/**/*.{ts,tsx,js,jsx}'
-exclude: '**/node_modules/**,**/build/**,**/dist/**'
-
-autoInsertOnCreateFile: true
-autoUpdateOnSave: false
+```json
+{
+  "turboFileHeader.companyName": "YourCompany",
+  "turboFileHeader.customVariables": [
+    {
+      "name": "projectName",
+      "value": "Enterprise CRM"
+    },
+    {
+      "name": "department",
+      "value": "R&D Department"
+    }
+  ],
+  "turboFileHeader.autoInsertOnCreateFile": true
+}
 ```
 
 ## 配置优先级
 
 ```
-项目配置 > 全局配置 > 默认配置
+项目 settings.json > 全局 settings.json > 默认配置
 ```
 
-即:
-
-1. `.fileheader/fileheader.config.yaml` (最高)
-2. VS Code 设置中的 `turboFileHeader.*`
-3. 扩展内置默认值
+YAML 配置文件只定义模板，不定义变量值。
 
 ## 常见问题
 
-### Q: 配置文件路径错误?
+### Q: 为什么要分两个文件配置?
 
-必须是项目根目录下的 `.fileheader/fileheader.config.yaml`
+- **YAML 文件** - 定义模板结构，团队共享，提交到 Git
+- **settings.json** - 定义变量值和行为，可个人定制
 
 ### Q: 修改配置后不生效?
 
-1. 检查 YAML 语法是否正确
+1. 检查 YAML 语法
 2. 重新加载窗口: `Ctrl+Shift+P` → `Reload Window`
-3. 查看输出日志是否有错误
+3. 查看输出日志
 
-### Q: 如何让某个成员使用不同配置?
+### Q: 团队成员能否自定义?
 
-团队成员可以在自己的 VS Code 全局设置中覆盖特定字段。
+可以！团队成员在自己的 settings.json 中可以覆盖变量值。
 
 ## 最佳实践
 
-1. **简化配置** - 只配置必要字段，其他使用默认值
-2. **使用变量** - 避免硬编码，使用变量增加灵活性
-3. **版本控制** - 配置文件提交到 Git
-4. **文档说明** - 在配置文件顶部添加注释说明
-5. **定期审查** - 定期检查配置是否还适用
+1. **模板放 YAML** - 团队统一的模板结构
+2. **变量放 settings** - 个性化的值
+3. **提交 YAML** - 提交到 Git
+4. **不提交 settings** - 个人设置加入 .gitignore
 
 ## 下一步
 
-- 查看[变量参考](Variable-Reference)了解所有变量
-- 查看[模板示例](Template-Examples)获取灵感
-- 查看[全局配置](Global-Configuration)了解个人设置
+- 查看 [Variable Reference](Variable-Reference) 了解所有变量
+- 查看 [Template Examples](Template-Examples) 获取更多模板
+- 查看 [Best Practices](Best-Practices) 团队协作建议

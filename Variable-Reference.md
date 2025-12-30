@@ -55,9 +55,9 @@
 
 ```yaml
 customVariables:
-  - key: department
+  - name: department
     value: 研发部
-  - key: version
+  - name: version
     value: '1.0.0'
 ```
 
@@ -92,7 +92,7 @@ fileheader:
 /**
  * @file src/utils/index.ts
  * @author John Doe <john@example.com>
- * @company Acme Corp
+ * @company YourCompany
  * @date 2024-12-20 09:00:00
  * @modified 2024-12-30 10:30:00
  * @version 1.0.0

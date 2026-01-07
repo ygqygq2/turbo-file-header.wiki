@@ -137,7 +137,7 @@ cat .fileheader/fileheader.config.yaml
 
 ```yaml
 customVariables:
-  - key: myVar
+  - name: myVar
     value: 'myValue'
 
 fileheader:
